@@ -143,18 +143,134 @@ html {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 ::-webkit-scrollbar-track {
   background: #e2e0d9;
 }
 ::-webkit-scrollbar-thumb {
   background: #252422;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 /* Selection color */
 ::selection {
   background: #252422;
   color: #e2e0d9;
+}
+
+/* Animated hairline */
+.hairline-animated {
+  position: relative;
+  height: 1px;
+  background: #252422;
+  overflow: hidden;
+}
+
+.hairline-animated::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #e2e0d9;
+  transform-origin: left;
+  animation: hairline-reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+@keyframes hairline-reveal {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Text clip reveal animation */
+.text-reveal {
+  clip-path: inset(0 0 100% 0);
+  animation: text-slide-up 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+@keyframes text-slide-up {
+  to {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  animation: marquee-scroll 40s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Project card hover line */
+.project-card-line {
+  width: 0;
+  transition: width 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.project-card:hover .project-card-line {
+  width: 100%;
+}
+
+/* Stagger children animation helper */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Smooth link underline */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #252422;
+  transition: width 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Experience item number */
+.exp-number {
+  font-family: var(--font-eg-metaphor);
+  font-size: clamp(48px, 5vw, 80px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-weight: 400;
+  color: #252422;
+  opacity: 0.08;
+  position: absolute;
+  top: -8px;
+  left: -4px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: #252422;
+  z-index: 9999;
+  transform-origin: left;
 }
