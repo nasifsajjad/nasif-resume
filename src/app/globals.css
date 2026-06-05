@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Egstad Colors */
+  --color-press-ink: #252422;
+  --color-bone-paper: #e2e0d9;
+  --color-pure-carbon: #000000;
+
+  /* Egstad Typography — Font Families */
+  --font-eg-metaphor: 'GT Sectra Display', 'Tiempos Headline', Georgia, 'Times New Roman', serif;
+  --font-times: 'Times', 'Times New Roman', ui-serif, Georgia, serif;
+  --font-s85: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Egstad Typography — Scale */
+  --text-caption: 12px;
+  --leading-caption: 1.33;
+  --tracking-caption: 0.24px;
+  --text-body-sm: 15px;
+  --leading-body-sm: 1.34;
+  --tracking-body-sm: 0.3px;
+  --text-heading: 59px;
+  --leading-heading: 1.33;
+  --tracking-heading: -3.245px;
+  --text-display: 399px;
+  --leading-display: 0.97;
+  --tracking-display: -21.945px;
+
+  /* Egstad Spacing */
+  --spacing-7: 7px;
+  --spacing-14: 14px;
+  --spacing-16: 16px;
+  --spacing-22: 22px;
+  --spacing-30: 30px;
+
+  /* Egstad Border Radius */
+  --radius-3xl: 36px;
+  --radius-full: 1440px;
+
+  /* Keep shadcn compatibility */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #e2e0d9;
+  --foreground: #252422;
+  --card: #e2e0d9;
+  --card-foreground: #252422;
+  --popover: #e2e0d9;
+  --popover-foreground: #252422;
+  --primary: #252422;
+  --primary-foreground: #e2e0d9;
+  --secondary: #d5d3cc;
+  --secondary-foreground: #252422;
+  --muted: #d5d3cc;
+  --muted-foreground: #5a5854;
+  --accent: #d5d3cc;
+  --accent-foreground: #252422;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #252422;
+  --input: #252422;
+  --ring: #252422;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: #e2e0d9;
+  --sidebar-foreground: #252422;
+  --sidebar-primary: #252422;
+  --sidebar-primary-foreground: #e2e0d9;
+  --sidebar-accent: #d5d3cc;
+  --sidebar-accent-foreground: #252422;
+  --sidebar-border: #252422;
+  --sidebar-ring: #252422;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-bone-paper text-press-ink;
+  }
+}
+
+/* Egstad custom utilities */
+.font-eg-metaphor {
+  font-family: var(--font-eg-metaphor);
+}
+
+.font-times {
+  font-family: var(--font-times);
+}
+
+.font-s85 {
+  font-family: var(--font-s85);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #e2e0d9;
+}
+::-webkit-scrollbar-thumb {
+  background: #252422;
+  border-radius: 3px;
+}
+
+/* Selection color */
+::selection {
+  background: #252422;
+  color: #e2e0d9;
+}
